@@ -1,3 +1,4 @@
+// src/components/Navbar.jsx
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -39,7 +40,7 @@ const Navbar = () => {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled || location.pathname !== "/"
-          ? "bg-black/90 backdrop-blur-lg border-b border-blue-500/20 shadow-lg"
+          ? "bg-[#030712]/90 backdrop-blur-lg border-b border-white/10 shadow-lg"
           : "bg-transparent"
       }`}
     >
@@ -59,12 +60,12 @@ const Navbar = () => {
                   <a
                     href={link.href}
                     className={`relative text-sm font-medium transition ${
-                      isActive ? "text-blue-400" : "text-gray-300 hover:text-blue-400"
+                      isActive ? "text-cyan-400" : "text-gray-300 hover:text-cyan-400"
                     }`}
                   >
                     {link.name}
                     {isActive && (
-                      <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-blue-500 rounded-full"></span>
+                      <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]"></span>
                     )}
                   </a>
                 </li>
@@ -77,13 +78,13 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-4 z-50">
           <Link
             to="/login"
-            className="px-5 py-2 text-sm font-semibold text-blue-300 border border-blue-500/40 rounded-lg hover:bg-blue-500/10 transition"
+            className="px-5 py-2 text-sm font-semibold text-cyan-300 border border-cyan-500/30 rounded-lg hover:bg-cyan-500/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all duration-300"
           >
             Login
           </Link>
           <a
             href="#contact"
-            className="px-5 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-500 transition shadow-lg shadow-blue-600/30"
+            className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 rounded-lg transition-all duration-300 shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] transform hover:-translate-y-0.5"
           >
             Hire Me
           </a>
@@ -92,48 +93,53 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white text-3xl focus:outline-none z-50"
+          // 👇 Added cursor-pointer here
+          className="md:hidden text-white text-3xl focus:outline-none z-50 cursor-pointer hover:text-cyan-400 transition-colors"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
       </nav>
 
-      {/* Mobile Menu Dropdown */}
+      {/* 👇 REDESIGNED MOBILE MENU DROPDOWN */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-lg border-b border-blue-500/20 transition-all duration-300 overflow-hidden ${
-          menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        className={`md:hidden absolute top-full left-0 w-full transition-all duration-300 ease-in-out ${
+          menuOpen ? "max-h-[500px] opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
       >
-        <ul className="px-6 py-4 space-y-4">
-          {location.pathname === "/" &&
-            navLinks.map((link) => (
-              <li key={link.name}>
-                <a
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block text-gray-300 hover:text-blue-400 font-medium"
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          <li className="pt-2 flex gap-3">
-            <Link
-              to="/login"
-              onClick={() => setMenuOpen(false)}
-              className="flex-1 text-center px-4 py-2 text-sm font-semibold text-blue-300 border border-blue-500/40 rounded-lg hover:bg-blue-500/10 transition"
-            >
-              Login
-            </Link>
-            <a
-              href="#contact"
-              onClick={() => setMenuOpen(false)}
-              className="flex-1 text-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-500 transition"
-            >
-              Hire Me
-            </a>
-          </li>
-        </ul>
+        {/* Glassmorphism background card */}
+        <div className="bg-[#030712]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl px-6 py-6 m-4 rounded-3xl">
+          <ul className="space-y-2">
+            {location.pathname === "/" &&
+              navLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 font-medium transition-all duration-300 border border-transparent hover:border-white/10"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+              
+            <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-3">
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="w-full text-center px-4 py-3 text-sm font-semibold text-cyan-300 border border-cyan-500/30 rounded-xl hover:bg-cyan-500/10 transition-all duration-300"
+              >
+                Login
+              </Link>
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="w-full text-center px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all duration-300"
+              >
+                Hire Me
+              </a>
+            </div>
+          </ul>
+        </div>
       </div>
     </header>
   );
