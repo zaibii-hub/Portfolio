@@ -11,7 +11,7 @@ const skills = {
 };
 
 const Skills = () => {
-  // 👇 State for the live mouse gradient
+  // State for the live mouse gradient
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
   const skillsRef = useRef(null);
 
@@ -52,8 +52,8 @@ const Skills = () => {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         
-        {/* Section Header */}
-        <div className="text-center mb-16">
+        {/* 👇 Added AOS to the section header */}
+        <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
             My <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Skills</span>
           </h2>
@@ -62,10 +62,12 @@ const Skills = () => {
 
         {/* Skills Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Object.entries(skills).map(([category, items]) => (
+          {Object.entries(skills).map(([category, items], index) => (
             <div
               key={category}
-              // 👇 Glassmorphism card with hover lift
+              // 👇 Added AOS="zoom-in" with a staggered delay based on the index
+              data-aos="zoom-in"
+              data-aos-delay={index * 100}
               className="group relative bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:-translate-y-2 transition-all duration-300 overflow-hidden"
             >
               {/* Inner Hover Glow */}

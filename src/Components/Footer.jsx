@@ -38,11 +38,14 @@ const Footer = () => {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         
-        {/* 👇 Changed to Flexbox for better control over column widths */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-10 mb-16 w-full">
           
-          {/* 1. Brand Section (Takes up more space) */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-[30%]">
+          {/* 👇 1. Brand Section (Added AOS) */}
+          <div 
+            className="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-[30%]"
+            data-aos="fade-up"
+            data-aos-delay="0"
+          >
             <Link to="/" className="flex items-end leading-none select-none mb-4 group">
               <span className="text-4xl font-extrabold text-blue-500 group-hover:text-cyan-400 transition-colors">P</span>
               <span className="text-2xl font-bold text-white tracking-tight">ortfolio</span>
@@ -68,10 +71,14 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* 👇 Grouping Quick Links and Skills together in the middle */}
-          <div className="flex w-full md:w-[45%] justify-center gap-12 md:gap-24">
+          {/* 👇 Grouping Quick Links and Skills together in the middle (Added AOS) */}
+          <div 
+            className="flex w-full md:w-[45%] justify-center gap-12 md:gap-24"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             
-            {/* 2. Quick Links (Compact width) */}
+            {/* 2. Quick Links */}
             <div className="flex flex-col items-center md:items-start w-auto">
               <h4 className="text-white font-bold text-lg mb-6 tracking-wide">Quick Links</h4>
               <ul className="space-y-4">
@@ -93,7 +100,7 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* 3. Skills (Compact width) */}
+            {/* 3. Skills */}
             <div className="flex flex-col items-center md:items-start w-auto">
               <h4 className="text-white font-bold text-lg mb-6 tracking-wide">Skills</h4>
               <ul className="space-y-4">
@@ -110,8 +117,12 @@ const Footer = () => {
 
           </div>
 
-          {/* 4. Let's Connect (Takes up more space) */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-[25%]">
+          {/* 👇 4. Let's Connect (Added AOS) */}
+          <div 
+            className="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-[25%]"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             <h4 className="text-white font-bold text-lg mb-6 tracking-wide">Let's Connect</h4>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Have a project in mind or just want to say hi? Feel free to reach out!
@@ -126,8 +137,12 @@ const Footer = () => {
 
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        {/* 👇 Bottom Bar (Added AOS) */}
+        <div 
+          className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
           <p className="text-gray-500 text-xs text-center md:text-left">
             © {new Date().getFullYear()}{" "}
             <span className="text-gray-300 font-semibold">Zohaib Bacha</span>. All rights reserved.

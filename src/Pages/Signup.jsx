@@ -6,7 +6,7 @@ const Signup = () => {
   const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
   const navigate = useNavigate();
 
-  // 👇 State for the live mouse gradient
+  // State for the live mouse gradient
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
   const signupRef = useRef(null);
 
@@ -37,7 +37,7 @@ const Signup = () => {
       onMouseMove={handleMouseMove}
       className="relative min-h-screen bg-[#030712] flex items-center justify-center px-4 py-24 overflow-hidden"
     >
-      {/* 👇 CSS Animation for the slow, smooth shadow */}
+      {/* CSS Animation for the slow, smooth shadow */}
       <style>
         {`
           @keyframes spinSlowly {
@@ -70,8 +70,12 @@ const Signup = () => {
         }}
       ></div>
 
-      {/* 👇 Signup Container Wrapper */}
-      <div className="relative z-10 w-full max-w-md p-[2px] rounded-3xl group">
+      {/* 👇 Signup Container Wrapper (Added AOS="zoom-in") */}
+      <div 
+        className="relative z-10 w-full max-w-md p-[2px] rounded-3xl group"
+        data-aos="zoom-in"
+        data-aos-duration="800"
+      >
         
         {/* THE MOVING SHADOW */}
         <div className="absolute inset-0 overflow-hidden rounded-3xl">

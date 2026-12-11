@@ -82,8 +82,9 @@ const Navbar = () => {
           >
             Login
           </Link>
+          {/* 👇 Changed href to /#contact so it works on Login/Signup pages */}
           <a
-            href="#contact"
+            href="/#contact"
             className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 rounded-lg transition-all duration-300 shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] transform hover:-translate-y-0.5"
           >
             Hire Me
@@ -93,20 +94,18 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          // 👇 Added cursor-pointer here
           className="md:hidden text-white text-3xl focus:outline-none z-50 cursor-pointer hover:text-cyan-400 transition-colors"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
       </nav>
 
-      {/* 👇 REDESIGNED MOBILE MENU DROPDOWN */}
+      {/* MOBILE MENU DROPDOWN */}
       <div
         className={`md:hidden absolute top-full left-0 w-full transition-all duration-300 ease-in-out ${
           menuOpen ? "max-h-[500px] opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
       >
-        {/* Glassmorphism background card */}
         <div className="bg-[#030712]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl px-6 py-6 m-4 rounded-3xl">
           <ul className="space-y-2">
             {location.pathname === "/" &&
@@ -130,8 +129,9 @@ const Navbar = () => {
               >
                 Login
               </Link>
+              {/* 👇 Changed href to /#contact on mobile too */}
               <a
-                href="#contact"
+                href="/#contact"
                 onClick={() => setMenuOpen(false)}
                 className="w-full text-center px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all duration-300"
               >

@@ -31,7 +31,7 @@ const Contact = () => {
       onMouseMove={handleMouseMove}
       className="relative bg-[#030712] py-24 px-6 overflow-hidden"
     >
-      {/* 👇 CSS Animation */}
+      {/* CSS Animation */}
       <style>
         {`
           @keyframes spinSlowly {
@@ -66,23 +66,22 @@ const Contact = () => {
 
       <div className="relative z-10 max-w-3xl mx-auto">
         
-        {/* Section Header */}
-        <div className="text-center mb-16">
+        {/* 👇 Added AOS to the section header */}
+        <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
             Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Touch</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 mx-auto rounded-full shadow-[0_0_10px_rgba(56,189,248,0.5)]"></div>
         </div>
 
-        {/* 👇 Form Container Wrapper */}
-        <div className="relative p-[2px] rounded-3xl group">
+        {/* 👇 Added AOS="zoom-in" to the form wrapper with a slight delay */}
+        <div 
+          className="relative p-[2px] rounded-3xl group"
+          data-aos="zoom-in"
+          data-aos-delay="200"
+        >
           
-          {/* 
-            👇 THE MOVING SHADOW (Toned Down)
-            - Lower opacity (via-cyan-500/30 to-blue-600/30)
-            - Increased blur (blur-2xl)
-            - Removed the harsh shadow glow
-          */}
+          {/* THE MOVING SHADOW */}
           <div className="absolute inset-0 overflow-hidden rounded-3xl">
             <div className="absolute top-1/2 left-1/2 w-[150%] h-[300%] bg-gradient-to-r from-transparent via-cyan-500/30 to-blue-600/30 moving-shadow-glow blur-2xl"></div>
           </div>

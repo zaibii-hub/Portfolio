@@ -2,7 +2,7 @@
 import React, { useState, useRef } from "react";
 
 const About = () => {
-  // 👇 State for the live mouse gradient
+  // State for the live mouse gradient
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
   const aboutRef = useRef(null);
 
@@ -43,8 +43,8 @@ const About = () => {
 
       <div className="relative z-10 max-w-5xl mx-auto">
         
-        {/* Section Header */}
-        <div className="text-center mb-16">
+        {/* 👇 Added data-aos="fade-up" to the header */}
+        <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
             About <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Me</span>
           </h2>
@@ -54,7 +54,12 @@ const About = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
           {/* Left Side: Text Content */}
-          <div className="relative pl-6 border-l-2 border-blue-500/30 space-y-6 text-gray-300 leading-relaxed text-sm md:text-base">
+          {/* 👇 Added data-aos="fade-right" to slide in from the left */}
+          <div 
+            className="relative pl-6 border-l-2 border-blue-500/30 space-y-6 text-gray-300 leading-relaxed text-sm md:text-base"
+            data-aos="fade-right"
+            data-aos-delay="200"
+          >
             {/* Glowing accent line */}
             <div className="absolute left-[-2px] top-0 w-[2px] h-16 bg-gradient-to-b from-cyan-400 to-transparent"></div>
 
@@ -93,7 +98,9 @@ const About = () => {
             ].map((item, index) => (
               <div
                 key={item.label}
-                // 👇 Glassmorphism effect with hover lift and glow
+                // 👇 Added data-aos="zoom-in" with a staggered delay based on the index
+                data-aos="zoom-in"
+                data-aos-delay={index * 150 + 400} 
                 className="group relative bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:-translate-y-2 transition-all duration-300 overflow-hidden"
               >
                 {/* Hover Glow inside the card */}
