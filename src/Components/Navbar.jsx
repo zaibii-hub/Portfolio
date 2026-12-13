@@ -1,6 +1,6 @@
 // src/components/Navbar.jsx
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -13,7 +13,9 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
+  
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -35,6 +37,23 @@ const Navbar = () => {
     sections.forEach((s) => s && observer.observe(s));
     return () => sections.forEach((s) => s && observer.unobserve(s));
   }, [location.pathname]);
+
+  // 👇 Smooth Scroll Handler for the "Hire Me" button
+  const handleHireMeClick = (e) => {
+    e.preventDefault();
+    setMenuOpen(false); // Close mobile menu if open
+
+    // If we are on the Login or Signup page, navigate to home first, then scroll
+    if (location.pathname !== "/") {
+      navigate("/#contact");
+    } else {
+      // If we are already on the home page, just scroll smoothly
+      const contactSection = document.getElementById("contact");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
 
   return (
     <header
@@ -82,13 +101,14 @@ const Navbar = () => {
           >
             Login
           </Link>
-          {/* 👇 Changed href to /#contact so it works on Login/Signup pages */}
-          <a
-            href="/#contact"
-            className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 rounded-lg transition-all duration-300 shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] transform hover:-translate-y-0.5"
+          {/* 👇 Updated Hire Me Button */}
+          <Link
+            to="/#contact"
+            onClick={handleHireMeClick}
+            className="px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 rounded-lg transition-all duration-300 shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] transform hover:-translate-y-0.5 cursor-pointer"
           >
             Hire Me
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -129,14 +149,14 @@ const Navbar = () => {
               >
                 Login
               </Link>
-              {/* 👇 Changed href to /#contact on mobile too */}
-              <a
-                href="/#contact"
-                onClick={() => setMenuOpen(false)}
-                className="w-full text-center px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all duration-300"
+              {/* 👇 Updated Mobile Hire Me Button */}
+              <Link
+                to="/#contact"
+                onClick={handleHireMeClick}
+                className="w-full text-center px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 rounded-xl shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all duration-300 cursor-pointer"
               >
                 Hire Me
-              </a>
+              </Link>
             </div>
           </ul>
         </div>
